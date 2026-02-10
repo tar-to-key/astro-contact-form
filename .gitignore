@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+
+# astro
+.astro/
+
+# cloudflare
+.wrangler/
+.dev.vars
+
+# env
+.env
+.env.*
+
+# editor
+.vscode/
+
+# claude code
+.claude/
+
+# logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

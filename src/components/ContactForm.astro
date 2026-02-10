@@ -1,0 +1,123 @@
+---
+import { actions } from 'astro:actions';
+
+const result = Astro.getActionResult(actions.contact);
+const inputErrors = result?.error?.fields;
+---
+
+<form method="POST" action={actions.contact} class="contact-form">
+  <div class="form-group">
+    <label for="name">お名前 <span class="required">*</span></label>
+    <input type="text" id="name" name="name" required />
+    {inputErrors?.name && <span class="error">{inputErrors.name.join(', ')}</span>}
+  </div>
+
+  <div class="form-group">
+    <label for="email">メールアドレス <span class="required">*</span></label>
+    <input type="email" id="email" name="email" required />
+    {inputErrors?.email && <span class="error">{inputErrors.email.join(', ')}</span>}
+  </div>
+
+  <div class="form-group">
+    <label for="subject">件名</label>
+    <input type="text" id="subject" name="subject" />
+  </div>
+
+  <div class="form-group">
+    <label for="message">メッセージ <span class="required">*</span></label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+    {inputErrors?.message && <span class="error">{inputErrors.message.join(', ')}</span>}
+  </div>
+
+  <button type="submit" class="submit-btn">送信する</button>
+
+  {result && !result.error && (
+    <div class="success-message">
+      お問い合わせありがとうございます。送信が完了しました。
+    </div>
+  )}
+
+  {result?.error && !inputErrors && (
+    <div class="error-message">
+      送信中にエラーが発生しました。もう一度お試しください。
+    </div>
+  )}
+</form>
+
+<style>
+  .contact-form {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .required {
+    color: #e53e3e;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #4299e1;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+  }
+
+  .error {
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .submit-btn {
+    background-color: #4299e1;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .submit-btn:hover {
+    background-color: #3182ce;
+  }
+
+  .success-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #c6f6d5;
+    color: #276749;
+    border-radius: 4px;
+  }
+
+  .error-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #fed7d7;
+    color: #c53030;
+    border-radius: 4px;
+  }
+</style>
